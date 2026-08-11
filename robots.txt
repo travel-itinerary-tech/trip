@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# AdSense / 広告クローラ
+User-agent: Mediapartners-Google
+Allow: /
+User-agent: AdsBot-Google
+Allow: /
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
+Sitemap: https://travel-itinerary-tech.github.io/trip/sitemap.xml
