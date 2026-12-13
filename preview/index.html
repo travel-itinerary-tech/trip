@@ -1894,7 +1894,7 @@ html.mx-scrolled .app-header{padding-top:8px;padding-bottom:8px;box-shadow:0 16p
 @media (hover:none){.grid .card:active{transform:scale(.98)!important;transition:transform .15s}}
 
 /* ---------- フローティングボタン ---------- */
-.fab{border-radius:18px!important;animation:mxFabIn .6s cubic-bezier(.34,1.56,.64,1) .4s both!important;transform:none!important;
+.fab{position:fixed!important;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));border-radius:18px!important;animation:mxFabIn .6s cubic-bezier(.34,1.56,.64,1) .4s both!important;transform:none!important;
   background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--accent2)))!important;overflow:visible!important}
 .fab::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent);animation:mxFabRing 2.8s ease-out 1.4s infinite}
 @keyframes mxFabIn{from{opacity:0;transform:translateY(30px) scale(.6)}to{opacity:1;transform:none}}
