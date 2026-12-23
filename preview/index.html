@@ -267,6 +267,8 @@ label{font-weight:700;font-size:14px}
 .toast.show{display:inline-flex;align-items:center;gap:10px;text-align:left}
 .toast .knot{width:22px;height:17px;flex:none;fill:none;stroke:var(--c-sun,#ffd84d);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .toast{border:1px solid rgba(255,255,255,.2)}
+/* 左50%基準だと幅が画面の半分で頭打ちになり、短い文でも折り返す。内容幅で出して上限だけ決める */
+.toast{width:max-content;max-width:min(92vw,520px)}
 
 /* ---------- トップ（ヒーロー） ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:32px;padding:26px 0 40px}
