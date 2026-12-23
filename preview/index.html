@@ -263,6 +263,7 @@ label{font-weight:700;font-size:14px}
 .section-sub[style*="text-align:center"]{text-align:left!important}
 /* 上部バーに「しおりを作る」が常に見えているので、浮きボタンは出さない */
 .fab{display:none!important}
+.app-header{background:#fff}
 
 /* ---------- トップ（ヒーロー） ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:32px;padding:26px 0 40px}
@@ -870,7 +871,11 @@ body.pd-active{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .catrow>input{flex:1 1 140px;min-width:0}
 .catrow>input[type=number]{flex:0 0 96px}
 .btn-row+.btn-row{margin-top:10px!important}
-@media (max-width:640px){.catrow>select{flex:1 1 120px}}
+@media (max-width:640px){
+  .catrow>select{flex:1 1 0!important;order:1}
+  .catrow>input[type=number]{flex:0 0 104px!important;order:2}
+  .catrow>input:not([type=number]){flex:1 1 100%!important;order:3;min-width:0!important}
+}
 
 /* ---------- 画面の出入り ---------- */
 #main.view-in{animation:viewIn .45s var(--ease) both}
