@@ -260,6 +260,9 @@ label{font-weight:700;font-size:14px}
 #scroll-progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:70;pointer-events:none}
 #scroll-progress i{display:block;height:100%;background:var(--sun);transform-origin:0 50%;transform:scaleX(0)}
 @media (min-width:1021px){.fab{display:none}}
+.section-sub[style*="text-align:center"]{text-align:left!important}
+/* 上部バーに「しおりを作る」が常に見えているので、浮きボタンは出さない */
+.fab{display:none!important}
 
 /* ---------- トップ（ヒーロー） ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:32px;padding:26px 0 40px}
@@ -861,6 +864,13 @@ body.pd-active{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .wx-lb{min-width:0;overflow-wrap:anywhere}
 /* デザイン一覧：通し番号と色見本は出さない（名前と表紙の見本で選ぶ） */
 .tc-body .no,.tc-preview .swatches{display:none}
+/* --- 実描画での調整：スポット編集の行 --- */
+.catrow{display:flex;flex-wrap:wrap;gap:8px}
+.catrow>select{flex:0 0 150px;min-width:0}
+.catrow>input{flex:1 1 140px;min-width:0}
+.catrow>input[type=number]{flex:0 0 96px}
+.btn-row+.btn-row{margin-top:10px!important}
+@media (max-width:640px){.catrow>select{flex:1 1 120px}}
 
 /* ---------- 画面の出入り ---------- */
 #main.view-in{animation:viewIn .45s var(--ease) both}
@@ -2263,13 +2273,13 @@ const App={
         </div>
         <div class="card-actions">
           <button class="mini" onclick="App.open('${t.id}','view')">${ico("book")} 見る</button>
-          <button class="mini" onclick="App.open('${t.id}','rally')">${ico("medal")}</button>
-          <button class="mini" onclick="App.open('${t.id}','album')">${ico("camera")}</button>
-          <button class="mini" onclick="App.open('${t.id}','edit')">${ico("pen")}</button>
+          <button class="mini" onclick="App.open('${t.id}','rally')" title="制覇マップ" aria-label="制覇マップ">${ico("medal")}</button>
+          <button class="mini" onclick="App.open('${t.id}','album')" title="アルバム" aria-label="アルバム">${ico("camera")}</button>
+          <button class="mini" onclick="App.open('${t.id}','edit')" title="編集" aria-label="編集">${ico("pen")}</button>
           <button class="mini" onclick="App.duplicateTrip('${t.id}')" title="複製" aria-label="複製">${ico("copy")}</button>
           <button class="mini" onclick="App.shareTrip('${t.id}')" title="共有">${ico("link")}</button>
           <button class="mini" onclick="App.publishTrip('${t.id}')" title="公開">${ico("public")}</button>
-          <button class="mini danger" onclick="App.confirmDelete('${t.id}')">${ico("trash")}</button>
+          <button class="mini danger" onclick="App.confirmDelete('${t.id}')" title="削除" aria-label="削除">${ico("trash")}</button>
         </div></div>`;
     };
     const cards=activeList.map(cardOf).join("");
@@ -3137,7 +3147,7 @@ const App={
       [ico("notebook")+" しおりを作る","「しおりを作る」から。<b>自分で組む</b>（自由入力）か<b>おすすめを提案</b>（目的地と条件から3プラン自動生成）を選べます。迷ったら<b>"+ico("dice")+" 行き先ルーレット</b>も。"],
       [ico("map")+" スポットと住所","スポット名を入れると、既知の名所は<b>住所が自動入力</b>されます。住所に市区町村を入れると、下に自動判定が表示され<b>制覇マップ</b>に反映されます。"],
       [ico("tag")+" カテゴリのおすすめ","カテゴリは大分類→中分類（例：グルメ→カフェ）で選べます。カテゴリを選ぶと、その地域の<b>おすすめスポットのチップ</b>が出て、押すだけで追加できます。"],
-      ["時間と移動","各スポットに滞在（分）を、区間には<b>移動手段（徒歩/車/電車/バス）</b>を設定でき、「時間を自動で組み直す」で開始時刻を自動計算します。日をまたいでドラッグすると自動で再計算されます。"],
+      [ico("clock")+" 時間と移動","各スポットに滞在（分）を、区間には<b>移動手段（徒歩/車/電車/バス）</b>を設定でき、「時間を自動で組み直す」で開始時刻を自動計算します。日をまたいでドラッグすると自動で再計算されます。"],
       [ico("compass")+" 効率よく回る","編集画面の「"+ico("compass")+" 効率よく日程を組む」で、近い順に並べ替え・各日へ振り分け・時刻設定を自動化します。おすすめプランは「"+ico("refresh")+" 効率のよい日程に更新」で組み替えられます。"],
       [ico("map")+" 地図で経路","各日やしおり全体を、Google/Appleマップの<b>マルチ経路</b>で開けます。区間ごとに所要時間の目安と地図リンクも表示されます。"],
       [ico("medal")+" 制覇マップ・実績","「訪問する」を押すと国・都道府県・市区町村のスタンプが自動で貯まります。<b>実績バッジ</b>や<b>記念の記録</b>、「制覇の記録を再生」も楽しめます。"],
