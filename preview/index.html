@@ -259,6 +259,7 @@ label{font-weight:700;font-size:14px}
 .cookie-notice p{flex:1 1 260px;font-size:13.5px;line-height:1.7} .cookie-notice.bye{opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s}
 #scroll-progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:70;pointer-events:none}
 #scroll-progress i{display:block;height:100%;background:var(--sun);transform-origin:0 50%;transform:scaleX(0)}
+@media (min-width:1021px){.fab{display:none}}
 
 /* ---------- トップ（ヒーロー） ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:32px;padding:26px 0 40px}
@@ -465,6 +466,8 @@ details.arch[open] summary::after{transform:rotate(-135deg)}
 .mock-phone{translate:calc(var(--px,0)*10px) calc(var(--py,0)*10px);transition:translate .4s var(--ease)}
 .mock-card{translate:calc(var(--px,0)*24px) calc(var(--py,0)*24px);transition:translate .4s var(--ease)}
 .lp-guides.no-guides .guide-marquee{display:none}
+.mock-map{left:-18px;bottom:-3%}
+@media (max-width:1020px){.mock-map{left:0;bottom:-2%}}
 
 /* ---------- 各ページの見出し帯 ---------- */
 .vhero{position:relative;overflow:hidden;background:var(--c-bg2);border-radius:var(--r-xl);padding:clamp(22px,4vw,38px);margin-bottom:22px;display:grid;gap:6px;min-height:132px;align-content:center}
@@ -618,6 +621,15 @@ details.arch[open] summary::after{transform:rotate(-135deg)}
 .rmap-hint .ic{width:16px;height:16px;vertical-align:-3px}
 .reso-main{min-width:0}
 .ex-donut text{font-family:var(--font-body)}
+/* --- 実描画での調整 --- */
+.info-strip{display:flex;flex-wrap:wrap}
+.info-box{flex:1 1 170px}
+@media (min-width:760px){
+  .tl-card{grid-template-columns:44px minmax(0,1fr) auto}
+  .tl-btns{grid-column:3;grid-row:1;margin-top:0;align-self:start}
+  .rmap-wrap{max-width:680px}
+}
+.info-box[style*="grid-column"]{flex-basis:100%}
 
 /* ---------- つくる・提案・プラン ---------- */
 .create-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
@@ -919,6 +931,8 @@ body.pd-active{user-select:none;-webkit-user-select:none;cursor:grabbing}
   .booklet-cover,.day-view-head .num,.tl-mark{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .tl-item,.day-view-head,.reso-item,.check-item{break-inside:avoid} *{animation:none!important;transition:none!important} .reveal{opacity:1!important;transform:none!important}
 }
+#season-fx{z-index:-1}
+.sfx{opacity:.7}
 
 /* ---------- しおりのテーマ色（tools/gen_themes.py が生成。手で直さない） ---------- */
 :root,[data-theme="wa"]{--t-cover:#1c3a5e;--t-on-cover:#ffffff;--t-paper:#fffdf8;--t-paper2:#f4f2ed;--t-ink:#1f2430;--t-ink2:#676970;--t-accent:#1c3a5e;--t-on-accent:#ffffff;--t-rule:#dbdad8;--t-rule2:#b3b3b4;--t-font:var(--font-mincho)}
@@ -1941,7 +1955,7 @@ const App={
     // 旧Pro版ライセンス情報が残っていれば掃除（有料プランは廃止済み）
     try{localStorage.removeItem("tabi_pro_key");}catch(e){}
     // バリューコマース LinkSwitch（設定時のみ読み込み）
-    if(MONETIZE.VC_PID){try{window.vc_pid=MONETIZE.VC_PID;const s=document.createElement("script");s.src="https://aml.valuecommerce.com/vcdal.js";s.async=true;document.head.appendChild(s);}catch(e){}}
+    if(false&&MONETIZE.VC_PID){try{window.vc_pid=MONETIZE.VC_PID;const s=document.createElement("script");s.src="https://aml.valuecommerce.com/vcdal.js";s.async=true;document.head.appendChild(s);}catch(e){}}
     this.trips=loadTrips();
     PhotoStore.open();
     if(location.hash.startsWith("#share="))this.tryImportFromHash();
@@ -2039,7 +2053,7 @@ const App={
       if(this.trips.length)this.currentId=this.trips[0].id; else view="home";
     }
     const sameView=(view===this.view);
-    if(!sameView&&!this._vt&&document.startViewTransition&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){this._vt=true;try{document.startViewTransition(()=>{this._vt=false;this.go(view);});return;}catch(e){this._vt=false;}}
+    if(!sameView&&!this._vt&&document.startViewTransition&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){this._vt=true;try{let done=false;const run=()=>{if(done)return;done=true;this.go(view);};const end=()=>{this._vt=false;};const vt=document.startViewTransition(run);vt.finished.then(end,end);setTimeout(()=>{if(!done){try{vt.skipTransition();}catch(e){}run();}},600);return;}catch(e){this._vt=false;}}
     const keepY=sameView?(window.scrollY||window.pageYOffset||0):0;
     this.view=view;
     if(view==="view"||view==="album")this.applyThemeFor(this.current());
@@ -2154,7 +2168,7 @@ const App={
           <h2 class="hero-title"><span class="hl">つぎの旅を、</span><span class="hl"><em>一冊</em>に。</span></h2>
           <p class="hero-lead">行き先も、時間も、持ち物も。ひとつにまとめて、行った場所は地図にのこります。</p>
           <div class="hero-cta"><button class="btn btn-xl" onclick="App.newTrip()">しおりを作る ${ico("arrow-r")}</button><button class="btn ghost btn-xl" onclick="App.addSamples()">サンプルを見る</button></div>
-          <p class="hero-foot">${ico("check")} 会員登録なし・無料 <span>${ico("check")} データは端末に保存</span></p>
+          <p class="hero-foot"><span>${ico("check")} 会員登録なし・無料</span> <span>${ico("check")} データは端末に保存</span></p>
         </div>
         <div class="hero-stage" aria-hidden="true">
           <div class="mock-sun"></div>
